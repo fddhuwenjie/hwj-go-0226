@@ -1,0 +1,11 @@
+.git
+.github
+.idea
+.vscode
+*.log
+*.out
+coverage*
+bin
+dist
+tmp
+vendor
