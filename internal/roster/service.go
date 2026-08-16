@@ -143,10 +143,10 @@ func (s *Service) BatchReplace(replacements []Replacement) error {
 			candidate[shiftID][i].EmployeeID = strings.TrimSpace(candidate[shiftID][i].EmployeeID)
 		}
 	}
-	if err := s.validateAssignments(candidate, true); err != nil {
+	s.assignments = candidate
+	if err := s.validateAssignments(s.assignments, true); err != nil {
 		return err
 	}
-	s.assignments = candidate
 	return nil
 }
 
