@@ -324,7 +324,7 @@ func (s *Service) validateAssignments(assignments map[string][]Assignment, requi
 	for employeeID, shifts := range byEmployee {
 		sort.Slice(shifts, func(i, j int) bool { return shifts[i].Start.Before(shifts[j].Start) })
 		for i := 1; i < len(shifts); i++ {
-			if shifts[i].Start.Before(shifts[i-1].End.Add(s.minRest)) {
+			if shifts[i].Start.Before(shifts[i-1].Start.Add(s.minRest)) {
 				return fmt.Errorf("%w: employee %q lacks minimum rest", ErrConstraint, employeeID)
 			}
 		}
